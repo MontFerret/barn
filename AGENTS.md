@@ -313,7 +313,7 @@ Security-sensitive changes require explicit negative tests. Do not relax a guard
 
 ## API-reference analysis rules
 
-The analyzer recognizes a bounded set of static registration patterns described in `README.md` and enforced by tests.
+The analyzer recognizes a bounded set of [static registration patterns](docs/api-reference.md#supported-registration-forms) enforced by tests.
 
 * Extend the analyzer only for registration shapes that resolve to one deterministic namespace, name, function target, and signature.
 * Analyze configuration alternatives as a union when all branches are statically understandable.
@@ -1537,7 +1537,7 @@ Live Registry validation is not a hermetic unit test. It resolves public reposit
     * run broader internal tests
     * run live validation when the behavior affects real pinned releases and network access is available
 * Workflow or toolchain change:
-    * compare the Makefile, both workflows, `go.mod`, and README command documentation
+    * compare the Makefile, both workflows, `go.mod`, and the [development command documentation](docs/development.md#local-checks)
     * run the closest local equivalents of changed CI steps
 
 After any review-driven code change, re-run the checks that exercise that code. Never report validation from before the final implementation state.
@@ -1628,7 +1628,10 @@ Compiling is not completion. Passing tests is not completion.
 
 ## Secondary references
 
-* `README.md` for the Registry model, artifact hierarchy, supported API-reference patterns, registration workflow, and operator guidance.
+* [Registry artifacts and Go packages](docs/registry.md) for the Registry model and artifact hierarchy.
+* [API Reference authoring](docs/api-reference.md) for supported registration patterns.
+* [Module publication](docs/publishing.md) for the author workflow.
+* [Development and Registry operations](docs/development.md) for operator guidance.
 * `Makefile` for local commands and their exact composition.
 * `go.mod` for the library module's current minimum Go version and dependencies.
 * `.github/workflows/ci.yml` for complete pull-request, main, publication-transition, and deployment validation.
