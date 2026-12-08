@@ -1,0 +1,6 @@
+{
+  "$schema": "https://schemas.ferretlang.org/registry/version/v1.json",
+  "version": "1.0.0-rc.16",
+  "tag": "modules/net/rest/v1.0.0-rc.16",
+  "commit": "cc618dbf9eadf7afb92bfeee35d382f75c923342"
+}
