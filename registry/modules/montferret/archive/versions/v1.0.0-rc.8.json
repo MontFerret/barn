@@ -2,5 +2,6 @@
   "$schema": "https://schemas.ferretlang.org/registry/version/v1.json",
   "version": "1.0.0-rc.8",
   "tag": "modules/archive/v1.0.0-rc.8",
-  "commit": "cc618dbf9eadf7afb92bfeee35d382f75c923342"
+  "commit": "cc618dbf9eadf7afb92bfeee35d382f75c923342",
+  "publishedAt": "2026-12-08T00:51:29Z"
 }
