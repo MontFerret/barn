@@ -10,6 +10,10 @@
       "href": "/modules/montferret/csv/index.json"
     },
     {
+      "id": "montferret/jsonl",
+      "href": "/modules/montferret/jsonl/index.json"
+    },
+    {
       "id": "montferret/toml",
       "href": "/modules/montferret/toml/index.json"
     },

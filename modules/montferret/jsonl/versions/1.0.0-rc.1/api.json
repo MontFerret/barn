@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "montferret/jsonl",
+  "version": "1.0.0-rc.1",
+  "namespaces": [
+    {
+      "name": "jsonl",
+      "functions": [
+        {
+          "name": "decode",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "input",
+                  "type": {
+                    "kind": "union",
+                    "types": [
+                      {
+                        "kind": "named",
+                        "name": "String"
+                      },
+                      {
+                        "kind": "named",
+                        "name": "Binary"
+                      }
+                    ]
+                  },
+                  "description": "UTF-8 JSON Lines content."
+                },
+                {
+                  "name": "options",
+                  "type": {
+                    "kind": "named",
+                    "name": "Object?"
+                  },
+                  "description": "Decode options."
+                }
+              ],
+              "variadic": true,
+              "description": "Decode accepts UTF-8 String or Binary input and returns an eager array.",
+              "return": {
+                "type": {
+                  "kind": "named",
+                  "name": "Array\u003cAny\u003e"
+                },
+                "description": "Decoded JSON values."
+              }
+            }
+          ]
+        },
+        {
+          "name": "encode",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "records",
+                  "type": {
+                    "kind": "named",
+                    "name": "Array\u003cAny\u003e"
+                  },
+                  "description": "JSON values, including FQL subquery results."
+                },
+                {
+                  "name": "options",
+                  "type": {
+                    "kind": "named",
+                    "name": "Object?"
+                  },
+                  "description": "Encoding options."
+                }
+              ],
+              "variadic": true,
+              "description": "Encode converts a Ferret list of values to bounded JSON Lines text.",
+              "return": {
+                "type": {
+                  "kind": "named",
+                  "name": "String"
+                },
+                "description": "Compact JSON Lines text."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -3,8 +3,13 @@
   "id": "montferret/postgres",
   "owner": "montferret",
   "name": "postgres",
-  "description": "Postgres database handles under DB::POSTGRES for Ferret.",
+  "description": "Postgres database handles under db::postgres for Ferret.",
   "versions": [
+    {
+      "version": "1.0.0-rc.14",
+      "publishedAt": "2026-12-08T00:47:39Z",
+      "href": "/modules/montferret/postgres/versions/1.0.0-rc.14/index.json"
+    },
     {
       "version": "1.0.0-rc.13",
       "publishedAt": "2026-11-02T20:51:38Z",

@@ -3,8 +3,13 @@
   "id": "montferret/article",
   "owner": "montferret",
   "name": "article",
-  "description": "Article extraction helpers under WEB::ARTICLE for Ferret.",
+  "description": "Article extraction helpers under web::article for Ferret.",
   "versions": [
+    {
+      "version": "1.0.0-rc.20",
+      "publishedAt": "2026-12-08T00:47:39Z",
+      "href": "/modules/montferret/article/versions/1.0.0-rc.20/index.json"
+    },
     {
       "version": "1.0.0-rc.19",
       "publishedAt": "2026-11-02T20:52:54Z",

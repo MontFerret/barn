@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "montferret/pdf",
+  "version": "1.0.0-rc.13",
+  "namespaces": [
+    {
+      "name": "document::pdf",
+      "functions": [
+        {
+          "name": "open",
+          "signatures": [
+            {
+              "parameters": [
+                {
+                  "name": "pathValue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

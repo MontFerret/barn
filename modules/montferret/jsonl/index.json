@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "montferret/jsonl",
+  "owner": "montferret",
+  "name": "jsonl",
+  "description": "Bounded JSON Lines encoding and decoding for Ferret.",
+  "versions": [
+    {
+      "version": "1.0.0-rc.1",
+      "publishedAt": "2026-12-08T00:47:39Z",
+      "href": "/modules/montferret/jsonl/versions/1.0.0-rc.1/index.json"
+    }
+  ]
+}

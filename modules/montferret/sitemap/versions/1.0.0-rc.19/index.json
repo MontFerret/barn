@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "montferret/sitemap",
+  "version": "1.0.0-rc.19",
+  "description": "Sitemap discovery helpers under web::sitemap for Ferret.",
+  "namespace": "web::sitemap",
+  "ferret": "\u003e=2.0.0-alpha.58 \u003c3.0.0",
+  "license": "Apache-2.0",
+  "source": {
+    "repository": "https://github.com/MontFerret/contrib",
+    "path": "modules/web/sitemap",
+    "commit": "cc618dbf9eadf7afb92bfeee35d382f75c923342"
+  },
+  "package": {
+    "path": "github.com/MontFerret/contrib/modules/web/sitemap"
+  },
+  "content": {
+    "api": "./api.json",
+    "documentation": "./docs.md",
+    "documentationHtml": "./docs.html"
+  }
+}

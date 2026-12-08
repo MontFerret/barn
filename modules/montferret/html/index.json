@@ -6,6 +6,11 @@
   "description": "HTML loading, parsing, querying, interaction, and browser automation under WEB::HTML for Ferret.",
   "versions": [
     {
+      "version": "1.0.0-rc.31",
+      "publishedAt": "2026-12-08T00:48:12Z",
+      "href": "/modules/montferret/html/versions/1.0.0-rc.31/index.json"
+    },
+    {
       "version": "1.0.0-rc.30",
       "publishedAt": "2026-11-27T14:27:26Z",
       "href": "/modules/montferret/html/versions/1.0.0-rc.30/index.json"

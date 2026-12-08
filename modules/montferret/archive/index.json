@@ -3,8 +3,13 @@
   "id": "montferret/archive",
   "owner": "montferret",
   "name": "archive",
-  "description": "Sandboxed ZIP, TAR, TAR.GZ, and TGZ inspection and extraction under ARCHIVE.",
+  "description": "Sandboxed ZIP, TAR, TAR.GZ, and TGZ inspection and extraction under archive.",
   "versions": [
+    {
+      "version": "1.0.0-rc.8",
+      "publishedAt": "2026-12-08T00:51:29Z",
+      "href": "/modules/montferret/archive/versions/1.0.0-rc.8/index.json"
+    },
     {
       "version": "1.0.0-rc.7",
       "publishedAt": "2026-11-02T20:51:38Z",

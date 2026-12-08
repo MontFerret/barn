@@ -3,8 +3,13 @@
   "id": "montferret/rest",
   "owner": "montferret",
   "name": "rest",
-  "description": "REST-style HTTP API clients under NET::REST for Ferret.",
+  "description": "REST-style HTTP API clients under net::rest for Ferret.",
   "versions": [
+    {
+      "version": "1.0.0-rc.16",
+      "publishedAt": "2026-12-08T00:51:29Z",
+      "href": "/modules/montferret/rest/versions/1.0.0-rc.16/index.json"
+    },
     {
       "version": "1.0.0-rc.15",
       "publishedAt": "2026-11-02T20:52:54Z",

@@ -40,7 +40,7 @@
     {
       "id": "data-formats",
       "name": "Data Formats",
-      "count": 4,
+      "count": 5,
       "href": "/categories/data-formats.json"
     },
     {
@@ -76,7 +76,7 @@
     {
       "id": "serialization",
       "name": "Serialization",
-      "count": 4,
+      "count": 5,
       "href": "/categories/serialization.json"
     },
     {

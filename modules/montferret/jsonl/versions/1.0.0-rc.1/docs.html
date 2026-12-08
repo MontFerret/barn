@@ -1,0 +1,121 @@
+<h1 id="json-lines">JSON Lines</h1>
+<p><code>montferret/jsonl</code> adds <code>jsonl::decode(input, options?)</code> and
+<code>jsonl::encode(records, options?)</code>. Both are eager, bounded operations with
+cancellation support. There is no implicit file access, streaming API, or compression.</p>
+<h2 id="register-in-go">Register in Go</h2>
+<pre><code class="language-go">import (
+    &#34;github.com/MontFerret/contrib/modules/jsonl&#34;
+    &#34;github.com/MontFerret/ferret/v2&#34;
+)
+
+engine, err := ferret.New(ferret.WithModules(jsonl.New()))
+// Check err; close engine when finished.
+</code></pre>
+<h2 id="transform-records-in-fql">Transform records in FQL</h2>
+<pre><code class="language-fql">let rows = jsonl::decode(@data)
+let active = (for row in rows filter row.active return row)
+return jsonl::encode(active)
+</code></pre>
+<p>For <code>@data</code> containing:</p>
+<pre><code class="language-jsonl">{&#34;name&#34;:&#34;Alice&#34;,&#34;active&#34;:true}
+{&#34;name&#34;:&#34;Bob&#34;,&#34;active&#34;:false}
+{&#34;name&#34;:&#34;雪&#34;,&#34;active&#34;:true}
+</code></pre>
+<p>The result contains Alice and 雪 as two compact JSON records, each followed by
+LF. Object property order follows Core JSON and should not be relied on.</p>
+<h2 id="decode">Decode</h2>
+<p>Accepts a String or Binary containing UTF-8 JSON Lines and returns an Array.
+Each physical line must contain exactly one JSON value: objects, arrays,
+strings, numbers, booleans, and <code>null</code> are all supported. LF and CRLF are accepted,
+as is a last record without a newline. Empty input returns <code>[]</code>.</p>
+<p>Blank lines (empty or containing only JSON whitespace: space, tab, CR) are errors
+by default. Set <code>{skipEmpty: true}</code> to skip them. A single final line ending
+terminates the preceding record; an additional line ending is a blank line.
+Skipped lines still count toward error line numbers and the input byte limit.
+Invalid UTF-8 and a UTF-8 BOM are rejected. Bare CR does not separate records.</p>
+<p>Malformed records fail the entire operation with a 1-based physical line number;
+bad records are never silently dropped. No partial result is returned.</p>
+<p>Core JSON owns value conversion. JSON <code>null</code> becomes Ferret <code>none</code>. Integers
+within Core&#39;s integer range stay integers; larger numbers follow Core&#39;s floating
+point fallback, including its precision limits. Unrepresentable numbers fail.
+This module does not introduce a second number or object mapping.</p>
+<h2 id="encode">Encode</h2>
+<p>Accepts an Array or Ferret List (including a <code>for</code> expression result) of values
+and returns a String. Each value is encoded by
+Core JSON and compacted to one line. Newlines inside strings are escaped.
+<code>none</code> is encoded as <code>null</code>. Empty input returns <code>&#34;&#34;</code>.</p>
+<p>Records use LF separators. By default, nonempty output ends in LF; set
+<code>{finalNewline: false}</code> to omit only the last LF. Core-specific values retain
+Core&#39;s encoding conventions (for example, Binary becomes a base64 JSON string).
+Output that is not valid UTF-8 JSON is rejected, including non-finite numbers.</p>
+<h2 id="options-and-limits">Options and limits</h2>
+<p>Unknown option fields and invalid option types are rejected.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Decode</th>
+<th>Encode</th>
+<th>Default / maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maxBytes</code></td>
+<td>Total input bytes, including line endings</td>
+<td>Total output bytes, including line endings</td>
+<td>16,777,216 (16 MiB)</td>
+</tr>
+<tr>
+<td><code>maxLineBytes</code></td>
+<td>Bytes before LF, excluding the CR of CRLF</td>
+<td>Core JSON bytes per record, before compaction</td>
+<td>1,048,576 (1 MiB)</td>
+</tr>
+<tr>
+<td><code>maxRecords</code></td>
+<td>Number of retained records</td>
+<td>Number of list elements</td>
+<td>100,000</td>
+</tr>
+<tr>
+<td><code>skipEmpty</code></td>
+<td>Skip blank lines when true</td>
+<td>Not accepted</td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>finalNewline</code></td>
+<td>Not accepted</td>
+<td>Add LF after last record</td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<p>Limits must be positive integers no greater than the defaults. Callers may lower
+them, but cannot disable or raise the hard ceilings. They bound serialized data
+and record count, not the exact memory footprint of runtime objects. Decode is
+eager and Core&#39;s object representation can use more memory than the input.
+For custom marshalers, the remaining output budget is also enforced before
+compaction; whitespace-heavy custom output can therefore hit a limit even when
+its compact representation would fit.</p>
+<p>Cancellation is checked between records and passed into Core JSON for work
+within records. UTF-8 checks and compaction operate on bounded records. Host
+provided custom values retain Core&#39;s behavior: a custom marshaler can allocate
+or block internally before returning, which this module cannot preempt.</p>
+<p>Go callers can inspect <code>core.Error</code> for the operation and line (zero means an
+operation-wide error), and use <code>errors.Is</code> for <code>core.ErrLimit</code>,
+<code>context.Canceled</code>, or <code>context.DeadlineExceeded</code> through wrapping.</p>
+<h2 id="development">Development</h2>
+<p>From the repository root, with the tools from <a href="https://github.com/MontFerret/contrib/tree/main/docs/development.md" rel="nofollow">the development guide</a>:</p>
+<pre><code class="language-sh">make test-unit jsonl
+make fmt jsonl
+make lint jsonl
+make build jsonl
+make test-integration jsonl
+make validate-manifests
+go test ./modules/jsonl/core -run &#39;^$&#39; -bench . -benchmem
+</code></pre>
+<p>The Lab suite includes decoding, encoding, errors, and a filter/encode workflow.
+It requires a running suite launched by <code>make test-integration</code>; a skipped suite
+is not validation.</p>
